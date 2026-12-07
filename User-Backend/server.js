@@ -17,9 +17,10 @@ const pathname = path.join(__dirname, 'JSON/users.json');
 // Reading response from client
 app.post('/', function (req, res) {
     const { name, email, statusme, joined, role } = req.body;
+    console.log(req.body, '424242')
     if (!name || !email || !statusme || !joined || !role) {
-    return res.status(400).send('fields are required')
-}
+        return res.status(400).send('fields are required')
+    }
     const user = {id: Date.now(), name, email, statusme, joined, role }
 
     // Reading existing users
@@ -51,6 +52,7 @@ app.get('/', function (req, res) {
 // deleting a user by id
 app.delete('/:id', function (req, res) {
     const id = Number(req.params.id);
+    console.log(id)
     fs.readFile(pathname, 'utf-8', function (err, data) {
         if (err) return res.status(500).send('File reading failed');
         const users = JSON.parse(data);
