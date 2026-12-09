@@ -1,5 +1,13 @@
 [
   {
+    "id": 1796825830371,
+    "name": "klm",
+    "email": "test@test.com",
+    "statusme": "active",
+    "joined": "2299-02-02",
+    "role": "manager"
+  },
+  {
     "id": 1796825350075,
     "name": "divya",
     "email": "test@test.com",
@@ -14,14 +22,6 @@
     "statusme": "active",
     "joined": "0191-09-19",
     "role": "admin"
-  },
-  {
-    "id": 1796576697819,
-    "name": "test",
-    "email": "test@test.com",
-    "statusme": "active",
-    "joined": "0001-01-11",
-    "role": "manager"
   },
   {
     "id": 1796576882055,
