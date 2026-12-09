@@ -1,0 +1,432 @@
+/* ---------- Theme (matches TyroDemo design) ---------- */
+:root {
+    --bg: #ffffff;
+    --sidebar-bg: #fafafa;
+    --text: #171717;
+    --label: #525252;
+    --border: #e5e5e5;
+    --head-bg: #f5f5f5;
+    --accent: #171717;
+    --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.App {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+    width: 247px;
+    flex-shrink: 0;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/* Brand row: black logo square + "TyroDemo" */
+.sidebar::before {
+    content: "TyroDemo";
+    display: flex;
+    align-items: center;
+    height: 67px;
+    padding-left: 57px;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    font-weight: 600;
+    background: linear-gradient(var(--accent), var(--accent)) 16px center / 32px 32px no-repeat;
+}
+
+ul.nav {
+    margin: 0;
+    padding: 0 5px;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Section label */
+ul.nav::before {
+    content: "MENU";
+    padding: 18px 15px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--label);
+}
+
+ul.nav li { list-style: none; }
+
+ul.nav li a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 39px;
+    padding: 0 15px 0 43px;
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+/* Icon placeholder */
+ul.nav li a::before {
+    content: "";
+    position: absolute;
+    left: 16px;
+    width: 14px;
+    height: 14px;
+    border: 1.6px solid currentColor;
+    border-radius: 4px;
+}
+
+/* First link (Dashboard) has no text in the markup */
+ul.nav li a:empty::after { content: "Dashboard"; }
+
+ul.nav li a:hover { background-color: #f0f0f0; }
+
+/* Active link — works once Link is swapped for NavLink */
+ul.nav li a[aria-current="page"],
+ul.nav li a.active {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+/* ---------- Main content ---------- */
+.article {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 86px 24px 28px 28px;
+}
+
+/* Page title + subtitle (not in markup, added here) */
+.article::before {
+    content: "Users";
+    order: -2;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.article::after {
+    content: "Manage user accounts, roles, and permissions.";
+    order: -1;
+    color: var(--label);
+    margin-bottom: 32px;
+}
+
+/* Dashboard page heading (rendered directly inside .App) */
+.App > h1 {
+    flex: 1;
+    margin: 0;
+    padding: 86px 28px 28px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard {
+    flex: 1;
+    min-width: 0;
+    padding: 86px 28px 28px;
+}
+
+.dashboard h1 {
+    margin: 0 0 32px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.dashboard-form { max-width: 640px; }
+
+/* ---------- Users table ---------- */
+.article table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.article th,
+.article td {
+    padding: 0 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.article th {
+    height: 49px;
+    background: var(--head-bg);
+    color: var(--label);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.article td { height: 65px; }
+
+.article tr:last-child td { border-bottom: none; }
+
+/* User name column */
+.article td:first-child {
+    font-size: 13px;
+    font-weight: 600;
+}
+.error{font-size: 12px; color: red; text-align: right;}
+
+/* Status badges: <span className={`status ${ele.status.toLowerCase()}`}> */
+.status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.status.active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status.inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Last column right-aligned like "Actions" in the design */
+.article th:last-child,
+.article td:last-child { text-align: right; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.2);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn-primary:hover { background: #333; }
+
+.btn-secondary {
+    background: var(--bg);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover { background: var(--head-bg); }
+
+.btn-plus {
+    font-size: 18px;
+    line-height: 1;
+    margin-top: -2px;
+}
+
+/* "Add a User" sits at the top-right, above the table */
+.add-user-btn {
+    align-self: flex-end;
+    margin-bottom: 16px;
+}
+
+/* ---------- Add user form ---------- */
+.add-user-form {
+    margin-bottom: 24px;
+    padding: 24px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.04);
+    animation: add-user-in 0.18s ease-out;
+}
+
+@keyframes add-user-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.add-user-header { margin-bottom: 20px; }
+
+.add-user-header h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.add-user-header p {
+    margin: 0;
+    color: var(--label);
+    font-size: 13px;
+}
+
+.add-user-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.add-user-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.add-user-form label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--label);
+}
+
+.add-user-form input,
+.add-user-form select {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.add-user-form input::placeholder { color: #a3a3a3; }
+
+.add-user-form input:focus,
+.add-user-form select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+
+.add-user-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- Search bar ---------- */
+.search-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.search-field {
+    position: relative;
+    flex: 0 1 320px;
+    min-width: 0;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a3a3a3;
+    pointer-events: none;
+    transition: color 0.15s;
+}
+
+.search-field input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 36px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-field input::placeholder { color: #a3a3a3; }
+
+.search-field input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08);
+}
+
+.search-field:focus-within .search-icon { color: var(--text); }
+
+.search-meta {
+    color: var(--label);
+    font-size: 13px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 768px) {
+    .App { flex-direction: column; }
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    ul.nav { flex-direction: row; flex-wrap: wrap; padding: 8px; }
+    ul.nav::before { display: none; }
+    .article { padding: 32px 16px; overflow-x: auto; }
+    .App > h1 { padding: 32px 16px; }
+    .dashboard { padding: 32px 16px; }
+    .add-user-grid { grid-template-columns: 1fr; }
+    .add-user-btn { align-self: stretch; }
+    .search-field { flex: 1 1 100%; }
+}
