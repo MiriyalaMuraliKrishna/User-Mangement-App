@@ -9,7 +9,7 @@ import AddUsers from './Components/AddUsers'
 export default function Users() {
   const [users, setUsers] = useState([])
   const [edit, setEdit] = useState(null)
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState('');
 
 
     useEffect(function () {
@@ -79,7 +79,8 @@ export default function Users() {
 
   return <div className="article">
       
-    <AddUsers add={setUsers} />
+    <AddUsers users={users} setUsers={setUsers} />
+    {/* <AddUsers /> */}
       
     
       <form className="search-form" role="search" onSubmit={handleSearch}>
