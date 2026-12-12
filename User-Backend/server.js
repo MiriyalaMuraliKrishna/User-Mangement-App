@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs')
 const path = require('path');
+const {profile} = require('./profile')
 
 
 const port = 5002;
@@ -9,6 +10,7 @@ const app = express();
 
 app.use(express.json())
 app.use(cors())
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 
 const pathname = path.join(__dirname, 'JSON/users.json');
@@ -69,6 +71,9 @@ app.delete('/:id', function (req, res) {
         })
     })
 })
+
+profile(app, port)
+console.log(profile)
 
 app.listen(port, () => {
     console.log(`Server is runnig on ${port}`)

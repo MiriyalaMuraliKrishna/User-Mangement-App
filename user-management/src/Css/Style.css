@@ -347,6 +347,44 @@ ul.nav li a.active {
     border-top: 1px solid var(--border);
 }
 
+/* ---------- Profile upload ---------- */
+.add-user-form input[type="file"] {
+    height: auto;
+    padding: 16px;
+    border-style: dashed;
+    background: var(--sidebar-bg);
+    color: var(--label);
+    cursor: pointer;
+}
+
+.add-user-form input[type="file"]::file-selector-button {
+    height: 32px;
+    margin-right: 12px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.add-user-form input[type="file"]::file-selector-button:hover { background: var(--head-bg); }
+
+.errors:not(:empty) {
+    display: block;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius);
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 500;
+}
+
 /* ---------- Search bar ---------- */
 .search-form {
     display: flex;

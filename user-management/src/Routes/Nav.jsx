@@ -8,6 +8,7 @@ export default function Nav() {
             </li>
             <li>
                 <Link to="/Users">Users</Link>
+                <Link to="/Profile">Profile</Link>
             </li>
         </ul>
     </div>
