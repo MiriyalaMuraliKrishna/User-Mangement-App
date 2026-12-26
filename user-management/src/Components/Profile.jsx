@@ -13,7 +13,7 @@ export function Profile() {
         if (!file.name) {
             return {
                 ...prevState,
-                errors: "Please upload a file"
+                errors: "Please select a photo before saving."
             }
         }
         return {
@@ -46,21 +46,21 @@ export function Profile() {
 
     // console.log(state)
     return <div className="dashboard">
-        <h1>User Profile</h1>
+        <h1>Our Store Profile</h1>
         <form action={formAction} className="add-user-form dashboard-form">
             <div className="add-user-header">
-                <h3>Profile Picture</h3>
-                <p>Upload a photo to use as your profile picture.</p>
+                <h3>Update Profile Photo</h3>
+                <p>Add a photo so our provision store team can recognise you when you shop with us or receive a home delivery.</p>
             </div>
 
             <div className="field">
-                <label htmlFor="profile">Choose image</label>
+                <label htmlFor="profile">Select a photo</label>
                 <input type="file" id="profile" name="profile" accept="image/*" />
             </div>
             <span className="errors">{state.errors && state.errors}</span>
 
             <div className="add-user-actions">
-                <button type="submit" className="btn btn-primary">Upload Profile</button>
+                <button type="submit" className="btn btn-primary">Save Photo</button>
             </div>
         </form>
     </div>

@@ -7,8 +7,10 @@ export default function Nav() {
                 <Link to="/"></Link>
             </li>
             <li>
-                <Link to="/Users">Users</Link>
-                <Link to="/Profile">Profile</Link>
+                <Link to="/users">Users</Link>
+                <Link to="/products">Products</Link>
+                <Link to="/profile">Store Profile</Link>
+                <Link to="/about">About Store</Link>
             </li>
         </ul>
     </div>

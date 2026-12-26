@@ -40,13 +40,19 @@ export default function Dashboard() {
 
     }
     useEffect(function () {
-     fetch('http://localhost:5002/', {
-         method: 'POST',
-         headers: {
-            'Content-Type': 'application/json'
-        },
-         body: JSON.stringify(state)
-          });
+        if(!state.name) return
+            fetch('http://localhost:5002/', {
+                method: 'POST',
+                headers: {
+                   'Content-Type': 'application/json'
+               },
+                body: JSON.stringify(state)
+            }).then((res) => {
+                     if(!res.ok) throw new Error('Server error ' + res.status)
+            }).catch((e) => {
+                console.error('Server is not running:', e.message)
+            })
+       
 },[state])
 
 
